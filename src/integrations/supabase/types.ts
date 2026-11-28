@@ -200,6 +200,75 @@ export type Database = {
         }
         Relationships: []
       }
+      goal_history: {
+        Row: {
+          action: string
+          assists_after: number | null
+          assists_before: number | null
+          assists_change: number | null
+          current_data: Json | null
+          goals_after: number | null
+          goals_before: number | null
+          goals_change: number | null
+          id: number
+          original_player_created_at: string | null
+          player_name: string
+          player_stats_id: string
+          previous_data: Json | null
+          previous_player_name: string | null
+          recorded_at: string
+          recorded_by: string | null
+          season_id: string | null
+          season_label: string | null
+          team_id: string | null
+          team_name: string | null
+        }
+        Insert: {
+          action: string
+          assists_after?: number | null
+          assists_before?: number | null
+          assists_change?: number | null
+          current_data?: Json | null
+          goals_after?: number | null
+          goals_before?: number | null
+          goals_change?: number | null
+          id?: never
+          original_player_created_at?: string | null
+          player_name: string
+          player_stats_id: string
+          previous_data?: Json | null
+          previous_player_name?: string | null
+          recorded_at?: string
+          recorded_by?: string | null
+          season_id?: string | null
+          season_label?: string | null
+          team_id?: string | null
+          team_name?: string | null
+        }
+        Update: {
+          action?: string
+          assists_after?: number | null
+          assists_before?: number | null
+          assists_change?: number | null
+          current_data?: Json | null
+          goals_after?: number | null
+          goals_before?: number | null
+          goals_change?: number | null
+          id?: never
+          original_player_created_at?: string | null
+          player_name?: string
+          player_stats_id?: string
+          previous_data?: Json | null
+          previous_player_name?: string | null
+          recorded_at?: string
+          recorded_by?: string | null
+          season_id?: string | null
+          season_label?: string | null
+          team_id?: string | null
+          team_name?: string | null
+        }
+        Relationships: []
+      }
       goalkeeper_stats: {
         Row: {
           clean_sheets: number
