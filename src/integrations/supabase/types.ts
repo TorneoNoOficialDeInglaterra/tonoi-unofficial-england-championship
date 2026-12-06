@@ -24,6 +24,7 @@ export type Database = {
           responded_at: string | null
           response: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -55,6 +56,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -87,6 +89,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -115,6 +118,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -154,6 +158,7 @@ export type Database = {
           question_pt: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           answer_ca?: string | null
@@ -223,15 +228,16 @@ export type Database = {
           team_id: string | null
           team_name: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           assists_after?: number | null
           assists_before?: number | null
-          assists_change?: number | null
+          assists_change?: never
           current_data?: Json | null
           goals_after?: number | null
           goals_before?: number | null
-          goals_change?: number | null
+          goals_change?: never
           id?: never
           original_player_created_at?: string | null
           player_name: string
@@ -249,11 +255,11 @@ export type Database = {
           action?: string
           assists_after?: number | null
           assists_before?: number | null
-          assists_change?: number | null
+          assists_change?: never
           current_data?: Json | null
           goals_after?: number | null
           goals_before?: number | null
-          goals_change?: number | null
+          goals_change?: never
           id?: never
           original_player_created_at?: string | null
           player_name?: string
@@ -278,6 +284,7 @@ export type Database = {
           season_id: string
           team_id: string | null
         }
+        ComputedFields: never
         Insert: {
           clean_sheets?: number
           created_at?: string
@@ -318,6 +325,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           clean_sheets?: number
           goalkeeper_name: string
@@ -341,6 +349,7 @@ export type Database = {
           season_label: string
           team_id: string | null
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string
           clean_sheets?: number
@@ -378,7 +387,7 @@ export type Database = {
           champion_team_id: string | null
           created_at: string
           elapsed: number | null
-          events: Json
+          events: NonNullable<Json>
           fixture_id: number
           home_api_team_id: number | null
           home_goals: number | null
@@ -396,6 +405,7 @@ export type Database = {
           status_short: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           away_api_team_id?: number | null
           away_goals?: number | null
@@ -406,7 +416,7 @@ export type Database = {
           champion_team_id?: string | null
           created_at?: string
           elapsed?: number | null
-          events?: Json
+          events?: NonNullable<Json>
           fixture_id: number
           home_api_team_id?: number | null
           home_goals?: number | null
@@ -434,7 +444,7 @@ export type Database = {
           champion_team_id?: string | null
           created_at?: string
           elapsed?: number | null
-          events?: Json
+          events?: NonNullable<Json>
           fixture_id?: number
           home_api_team_id?: number | null
           home_goals?: number | null
@@ -486,6 +496,7 @@ export type Database = {
           team_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           last_attempt_at?: string | null
@@ -530,6 +541,7 @@ export type Database = {
           winner_pens: number | null
           winner_team_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           home_team_id?: string | null
@@ -594,6 +606,7 @@ export type Database = {
           season_id: string
           team_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assists?: number
           created_at?: string
@@ -637,6 +650,7 @@ export type Database = {
           player_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assists?: number
           goals?: number
@@ -663,6 +677,7 @@ export type Database = {
           season_label: string
           team_id: string | null
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string
           assists?: number
@@ -700,6 +715,7 @@ export type Database = {
           label: string
           started_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ended_at?: string | null
@@ -726,6 +742,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -754,6 +771,7 @@ export type Database = {
           slug: string
           sportsdb_team_id: number | null
         }
+        ComputedFields: never
         Insert: {
           api_football_team_id?: number | null
           country_code?: string | null
@@ -785,6 +803,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -808,7 +827,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
