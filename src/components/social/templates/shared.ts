@@ -1,5 +1,4 @@
 import type { Team } from "@/lib/tonoi";
-import intercontinentalCupLogo from "@/assets/social/fifa-intercontinental-cup.png.asset.json";
 
 export type Competition = "liga" | "champions" | "europa" | "copa" | "conference";
 export type ImageType = "anuncio" | "resultado" | "campeon";
@@ -153,7 +152,7 @@ export const LEAGUE_ASSETS: Record<DomesticLeague, string> = {
   "ligue-1": "/social/competitions/leagues/ligue-1.png",
   eredivisie: "/social/competitions/leagues/eredivisie.png",
   "primeira-liga": "/social/competitions/leagues/primeira-liga.png",
-  "intercontinental-cup": intercontinentalCupLogo.url,
+  "intercontinental-cup": "/social/competitions/leagues/fifa-intercontinental-cup.png",
 };
 
 export const CUP_LABELS: Record<DomesticCup, string> = {
