@@ -1,4 +1,5 @@
 import type { Team } from "@/lib/tonoi";
+import intercontinentalCupLogo from "@/assets/social/fifa-intercontinental-cup.png.asset.json";
 
 export type Competition = "liga" | "champions" | "europa" | "copa" | "conference";
 export type ImageType = "anuncio" | "resultado" | "campeon";
@@ -15,7 +16,8 @@ export type DomesticLeague =
   | "serie-a"
   | "ligue-1"
   | "eredivisie"
-  | "primeira-liga";
+  | "primeira-liga"
+  | "intercontinental-cup";
 
 export type DomesticCup =
   | "copa-del-rey"
@@ -94,6 +96,7 @@ export const LEAGUE_LABELS: Record<DomesticLeague, string> = {
   "ligue-1": "Ligue 1",
   eredivisie: "Eredivisie",
   "primeira-liga": "Primeira Liga",
+  "intercontinental-cup": "Copa Intercontinental FIFA",
 };
 
 export function formatDateEs(iso: string): string {
@@ -150,6 +153,7 @@ export const LEAGUE_ASSETS: Record<DomesticLeague, string> = {
   "ligue-1": "/social/competitions/leagues/ligue-1.png",
   eredivisie: "/social/competitions/leagues/eredivisie.png",
   "primeira-liga": "/social/competitions/leagues/primeira-liga.png",
+  "intercontinental-cup": intercontinentalCupLogo.url,
 };
 
 export const CUP_LABELS: Record<DomesticCup, string> = {
